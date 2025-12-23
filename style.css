@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*Inclui padding e borda no tamanho do elemento*/
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+#background{
+    width: 70%; 
+    height: 100%;
+    background-size: cover; /* imagem se ajusta o melhor possível ao espaço disponível */
+    background-position: center; /*centraliza a imagem no espaço disponível */
+    transition: background-image 1s ease-in-out; /*transição suave ao trocar a imagem de fundo */
+    position: relative;
+}
+
+#background::after {
+  content: ""; 
+  /* Cria um pseudo-elemento vazio, sem texto, usado para estilização */
+
+  position: absolute; 
+  /* Posiciona o pseudo-elemento de forma absoluta em relação ao pai */
+
+  inset: 0; 
+  /* Faz o pseudo-elemento ocupar todo o espaço do elemento pai (top: 0; right: 0; bottom: 0; left: 0) */
+
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.993), rgba(0, 0, 0, 0));
+  /* Aplica um gradiente linear: começa com uma sombra preta forte na parte inferior (85% de opacidade)
+     e vai ficando mais transparente conforme sobe para a parte superior */
+
+  pointer-events: none; 
+  /* Desativa interações com o pseudo-elemento, permitindo interações com elementos abaixo dele */
+}
+
+
+.topo{
+    display: flex;
+    width: 100%;
+    height: 60vh;
+}
+
+.topo .titulo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+
+    width: 30%;
+    background-color: black;
+    color: white;
+
+}
+
+.links{
+    display: flex;
+    gap: 40px;
+}
