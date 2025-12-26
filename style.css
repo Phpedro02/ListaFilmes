@@ -44,19 +44,76 @@ html, body {
 }
 
 .topo .titulo{
-    display: flex;
-    flex-direction: column;
+    display: grid;
     align-items: center;
-    justify-content: center;
-    gap: 40px;
-
+    grid-template-rows: 2fr 1fr 1fr;
+    justify-items: center;
     width: 30%;
+    height: 100%;
     background-color: black;
-    color: white;
+   
 
 }
 
 .links{
     display: flex;
     gap: 40px;
+}
+
+.nota {
+    width: 100%;
+    display: flex;
+    align-items: center;    
+    justify-content: center; 
+    gap: 10px;
+    font-size: 15px;
+}
+
+#tituloFilme{
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 50px;
+     color: white;
+    text-align: center;
+}
+#popularidade{
+    background-color: yellow;
+    color: black;
+    font-weight: bold;
+    padding: 0 10px 0 10px;
+}
+
+.links, button{
+    width: 250px;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+#botao{
+    background-color: red;
+    color: white;
+    
+}
+
+#valorNota{
+    font-weight: bold;
+    color: white;
+}
+
+
+.lista-filmes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.filme {
+  color: white;
+  text-align: center;
+}
+
+.filme img {
+  width: 100%;
+  border-radius: 10px;
 }
