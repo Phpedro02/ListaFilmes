@@ -83,11 +83,19 @@ async function carregarMaisFilmes() {
   carregando = false;
 }
 
+// Escuta o evento de rolagem da página
 window.addEventListener('scroll', () => {
+
+  // Soma a altura visível da tela com o quanto o usuário já rolou
   const scrollAtual = window.innerHeight + window.scrollY;
+
+  // Altura total do conteúdo da página
   const alturaTotal = document.body.offsetHeight;
 
+  // Verifica se o usuário está a 200px ou menos do final da página
   if (scrollAtual >= alturaTotal - 200) {
+
+    // Chama a função para carregar mais filmes (rolagem infinita)
     carregarMaisFilmes();
   }
 });
