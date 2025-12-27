@@ -18,6 +18,16 @@ html, body {
     position: relative;
 }
 
+#background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+    pointer-events: none;
+    z-index: 1;
+    /* Camada 1 - fica atrás do ::after */
+}
+
 #background::after {
   content: ""; 
   /* Cria um pseudo-elemento vazio, sem texto, usado para estilização */
@@ -34,10 +44,45 @@ html, body {
 
   pointer-events: none; 
   /* Desativa interações com o pseudo-elemento, permitindo interações com elementos abaixo dele */
+  z-index: 2;
+  /* Camada 2 - fica na frente do ::before */
 }
 
 
 .topo{
+    display: flex;
+    width: 100%;
+    height: 60vh;
+}
+
+.topo .titulo{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    padding: 60 px 40px;
+    width: 30%;
+    background-color: (0, 0, 0, 0.7);
+    color: white;
+    gap: 20px;
+}
+
+.links{
+    display: flex;
+    gap: 40px;
+}
+
+.nota {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.topo {
     display: flex;
     width: 100%;
     height: 60vh;
@@ -51,70 +96,125 @@ html, body {
     width: 30%;
     height: 100%;
     background-color: black;
-   
-
 }
 
 .links{
     display: flex;
     gap: 40px;
+    margin-top: 10px;
 }
 
 .nota {
-    width: 100%;
     display: flex;
-    align-items: center;    
-    justify-content: center; 
-    gap: 10px;
-    font-size: 15px;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
 }
 
 #tituloFilme{
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 50px;
-     color: white;
+    font-family: 'Roboto', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: white;
     text-align: center;
+    line-height: 1.2;
+    margin-bottom: 20px;
 }
+
 #popularidade{
-    background-color: yellow;
-    color: black;
-    font-weight: bold;
-    padding: 0 10px 0 10px;
+    background-color: #E50914;
+    color: white;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 14px;
 }
 
 .links, button{
-    width: 250px;
-    padding: 10px;
+    padding: 12px 32px;
     border: none;
-    border-radius: 20px;
+    border-radius: 4px;
     cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
+
 #botao{
-    background-color: red;
+    background-color: white;
+    color: black;
+}
+
+#botao:hover{
+    transform: scale(1.05);
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+#trailer {
+    background-color: rgba(109, 109, 110, 0.7);
     color: white;
-    
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+#trailer:hover{
+    transform: scale(1.05);
+    background-color: rgba(109, 109, 110, 0.9);
 }
 
 #valorNota{
     font-weight: bold;
     color: white;
+    font-family: 'Inter', sans-serif;
 }
 
-
-.lista-filmes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 20px;
-  padding: 20px;
-  background-color: black;
+.lista-filmes{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    row-gap: 30px;
+    padding: 20px;
+    background-color: black;
 }
 
-.filme {
-  color: white;
-  text-align: center;
+.filme{
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    transition: border 0.3s ease;
 }
 
 .filme img {
-  width: 100%;
-  border-radius: 10px;
+    width: 100%;
+    aspect-ratio: 16/9;/*mantém a proporção da imagem*/
+    object-fit: cover;/*ajusta a imagem para cobrir todo o espaço disponível, mantendo a proporção*/
+    border-radius: 4px;/*arredonda as bordas da imagem*/
+    overflow: hidden;/*esconde o conteúdo que ultrapassa o raio de borda*/
+    transition: transform 0.3s ease;/*efeito de transição ao passar o mouse sobre o filme*/
+    border: 2px solid transparent;/*remove a borda da imagem*/
+}
+
+.filme:hover img {
+    transform: scale(1.05);/*efeito de zoom ao passar o mouse sobre o filme*/
+    border: 2px solid white;/*adiciona uma borda branca ao passar o mouse sobre o filme*/
+}
+
+.filme p {
+    margin-top: 10px;
+    font-size: 14px;
+    padding: 0 4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
